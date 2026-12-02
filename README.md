@@ -17,7 +17,7 @@
 | PRD            | [docs/PRD.md](docs/PRD.md)                               |
 | Designs        | [docs/designs/](docs/designs/) (exported screens: `screen.png` + `code.html`) |
 | Implementation | [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) |
-
+| Demo link      | Joy's loom recording: https://www.loom.com/share/b7c526c9dbcb4e0aa958b90013a7963c  |
 ## 📋 Project Documentation
 
 We use the Product Requirements Document (PRD) as our single source of truth for features, business logic and database schemas. Make sure the PRD is updated and approved before editing any core code.
