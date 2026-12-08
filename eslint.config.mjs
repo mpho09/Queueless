@@ -33,8 +33,6 @@ export default [
       // stays green; each owner can fix their file and then these can go back to errors.
       'react-hooks/purity': 'warn',
       'react-hooks/set-state-in-effect': 'warn',
-      // TODO(Refilwe): Savings.jsx reads a ref during render (the log-out redirect guard). Warning until it's refactored.
-      'react-hooks/refs': 'warn',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       ...sharedRules,
     },

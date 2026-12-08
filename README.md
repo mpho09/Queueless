@@ -57,8 +57,8 @@ Status key: ✅ done · 🚧 in progress · ⏸️ cut / deferred
 | Feature | Status | Owner |
 | ------- | ------ | ----- |
 | F4 Suburb filter (#19) | ✅ Selector on Home and Search | Joy |
-| F5 Savings dashboard + savings API (S6, #20) | ✅ Screen and `/api/me/savings`, logged-in only (#48); Delete account with a daily purge job (#47); S4 records the saving (#49); "report verified" notification on S6 + header dot (#50) | Refilwe |
-| Price-drop email (#20) | 🚧 Rule and email helper built and tested; not scheduled yet | Refilwe |
+| F5 Savings dashboard + savings API (S6, #20) | ✅ Screen and `/api/me/savings`, logged-in only (#48); Delete account with a daily purge job (#47); S4 records the saving (#49); "report verified" notification on S6 + header dot (#50); Change email, confirmed from both inboxes (#57) | Refilwe |
+| Price-drop email (#20) | ✅ Runs daily at 06:00 UTC with Vercel Cron (`/api/jobs/price-drop`, protected by `CRON_SECRET`); emails when a saved basket gets more than 10% cheaper (#56) | Refilwe |
 | Per-account lockout (D11) | ⏸️ Cut; Supabase Auth's built-in rate limiting is used | — |
 | Admin / Retailer dashboards (Feature 7) | ⏸️ Deferred (D10) | — |
 
@@ -233,7 +233,6 @@ Design: "Midnight Lagoon" (see [docs/DESIGN_REFRESH.md](docs/DESIGN_REFRESH.md))
 ### Known issues
 
 - The log-in helpers are merged (#41), but the A1–A4 screens (Log in, Sign up, Forgot password, Verify email) are still placeholders, so nobody can log in on the live site yet and Reports and Savings can't be used there. When Sign up is built it must send the two required checkboxes, or the sign-up is rejected (#44).
-- The price-drop email job is built and tested but not scheduled.
 - Database (pgTAP) tests are not part of CI yet; they run against the hosted project with `npm run db:test`.
 
 ### What we'd build next

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { CircleDollarSign, LogOut, Settings, Shield, TriangleAlert } from 'lucide-react'
@@ -41,7 +41,8 @@ export default function Savings() {
   const authOn = Boolean(supabase)
   const savings = useSavings({ enabled: !authOn || auth.isLoggedIn })
   // Set while logging out or deleting, so the guest redirect doesn't win over "go to Home".
-  const leaving = useRef(false)
+  // State, not a ref: render reads it, and React must re-render when it changes.
+  const [leaving, setLeaving] = useState(false)
   const online = useOnline()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -75,14 +76,14 @@ export default function Savings() {
   async function run(action) {
     setBusy(true)
     setError(null)
-    leaving.current = true
+    setLeaving(true)
     try {
       await action()
       setDialog(null)
       queryClient.removeQueries({ queryKey: ['savings'] })
       navigate('/')
     } catch (e) {
-      leaving.current = false
+      setLeaving(false)
       setDialog(null)
       setError(e?.message || messages.serverError)
     } finally {
@@ -90,10 +91,10 @@ export default function Savings() {
     }
   }
 
-  if (authOn && !leaving.current) {
+  if (authOn && !leaving) {
     const toLogin = { from: '/savings' }
     if (!auth.loading && !auth.isLoggedIn) return <Navigate to="/login" replace state={toLogin} />
-    if (/** @type {any} */ (savings.error)?.status === 401) {
+    if (/** @type {{ status?: number } | null} */ (savings.error)?.status === 401) {
       return <Navigate to="/login" replace state={{ ...toLogin, message: messages.sessionExpired }} />
     }
   }
